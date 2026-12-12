@@ -4,6 +4,14 @@ All notable changes to Claude Agent Kit are documented here. Format loosely base
 
 Version numbers track the `Version` field in `CLAUDE.md`; from 26.10.0 the three kits and the slate release share one number, `YY.MM.N`, and the contract number in parentheses names the compatibility line. Most entries correspond to operating-manual revisions and accompanying MCP server changes; the two ship together.
 
+## 26.12.2 (contract 1) - 2026-12-13
+
+**The dispatch server is registered as `slate-dispatch`.** Ships alongside codex-agent-kit 26.12.2, kimi-agent-kit 26.12.2, agy-agent-kit 26.12.2 and slate-agent-kit v26.12.2 (slate RFC-0027).
+
+- **Registered name (slate RFC-0027).** The installer registers the dispatch server as `slate-dispatch` in every harness; the binary `dispatch`, the release assets and the tool names (`dispatch_consult`, `dispatch_submit` and the rest) do not change. Claude Code registers it with `claude mcp add slate-dispatch`, and the approvals in `settings.json` are `mcp__slate-dispatch__dispatch_consult`, `mcp__slate-dispatch__dispatch_status`, `mcp__slate-dispatch__dispatch_list`, `mcp__slate-dispatch__dispatch_logs` and `mcp__slate-dispatch__dispatch_backends`. The Claude desktop app starts each Claude Code session with `dispatch` among the server names it keeps for its own features (`deniedMcpServers`), so a server registered as `dispatch` never started in a desktop session; it starts there now.
+- **Upgrading.** The next `install`, `configure` or `slate-setup mcp` run registers `slate-dispatch`, then unregisters `dispatch` and restores the approvals it wrote for that name, and keeps the `dispatch` binary; the summary shows `dispatch (registered as slate-dispatch from now on)`. A run that registers nothing (`install --binaries skip`) or fails before registering leaves `dispatch` registered for the next run. Your own references to the old tool names (hooks, permission entries, rules you wrote) are not changed.
+- **Dispatch rule.** The rule says the server is registered as `slate-dispatch`.
+
 ## 26.12.1 (contract 1) - 2026-12-12
 
 **palette can check a copy that holds only the documents.** Ships alongside codex-agent-kit 26.12.1, kimi-agent-kit 26.12.1, agy-agent-kit 26.12.1 and slate-agent-kit v26.12.1 (palette RFC-0007).
