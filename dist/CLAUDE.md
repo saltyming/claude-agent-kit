@@ -1,7 +1,7 @@
 <!-- slate-agent-kit:common -->
 # Claude Agent Operating Manual
 
-**Version**: 26.12.0
+**Version**: 26.12.1
 **Last Updated**: 2026-10-17
 
 ## Preamble

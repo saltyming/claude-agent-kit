@@ -4,6 +4,12 @@ All notable changes to Claude Agent Kit are documented here. Format loosely base
 
 Version numbers track the `Version` field in `CLAUDE.md`; from 26.10.0 the three kits and the slate release share one number, `YY.MM.N`, and the contract number in parentheses names the compatibility line. Most entries correspond to operating-manual revisions and accompanying MCP server changes; the two ship together.
 
+## 26.12.1 (contract 1) - 2026-12-12
+
+**palette can check a copy that holds only the documents.** Ships alongside codex-agent-kit 26.12.1, kimi-agent-kit 26.12.1, agy-agent-kit 26.12.1 and slate-agent-kit v26.12.1 (palette RFC-0007).
+
+- **Link check modes (palette RFC-0007).** The palette server is built from [palette](https://github.com/saltyming/palette) 26.12.1. The checks document's `Settings` take `:Link check: all | documents`, and `palette check --link-check <mode>` and the lint tool's `link_check` input select the mode for one run, before the setting. In `documents`, P004 does not report a missing link target outside the places the document families occupy, so a project's build can check its documents without staging its source; a missing document, a missing anchor in a document and a link into `_palette/` are still reported. `all` stays the default, so a checkout still checks every link. The `checks.rst` template under `skills/palette-init/templates/` names the field.
+
 ## 26.12.0 (contract 1) - 2026-12-12
 
 **palette comes from its own repository, searches a project's documents, checks what leaves staging short of the contract, runs a project's own rules, and the palette rule and skills keep staging the whole contract.** Ships alongside codex-agent-kit 26.12.0, kimi-agent-kit 26.12.0, agy-agent-kit 26.12.0 and slate-agent-kit v26.12.0 (slate RFC-0025, RFC-0026, ADR-0004; palette RFC-0001 to RFC-0006).

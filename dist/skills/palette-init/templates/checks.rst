@@ -18,12 +18,17 @@ Settings
 --------
 
 :Edit check: both | base | sentences | off
+:Link check: all | documents
 
 <How rule P021 checks a changeset's replace and delete edits: base reports an
 edit whose target changed after it was written, sentences reports the
 sentences of its target that a replace edit drops, both applies base to edits
 that recorded a base and sentences to the rest, off checks nothing. Without
-the field the mode is both. With no setting, state None.>
+the field the mode is both. Which missing link targets rule P004 reports: all,
+or documents, only those inside the places the document families occupy, for
+a check over a copy that holds only the documents; without the field the mode
+is all, and a project whose build checks the documents alone passes
+--link-check documents there instead. With no setting, state None.>
 
 Rules
 -----
