@@ -12,8 +12,9 @@ Purpose and scope
 Architecture
 ------------
 
-<Components, responsibilities, and data and control flow. Mark accepted but
-not yet implemented structure as such; name mechanisms, not record numbers.>
+<Components, responsibilities, and data and control flow, as the source
+implements them; an accepted change the source does not implement yet is in its
+record's changeset. Name mechanisms, not record numbers.>
 
 Ownership and state
 -------------------

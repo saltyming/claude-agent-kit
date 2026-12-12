@@ -22,7 +22,7 @@ Later phases extend it with new or changed screens only.
 
 ## Where it goes
 
-The document lives where `layout.rst` places its family and follows that family's template (`palette-init/templates/`) in the RST house style; subsections under the template's sections carry the specifics. A maintained document states only what the source implements. Content the source does not implement yet is written as the changeset of the record that decides it (`palette-record`), and the staging copy shows it until the implementation lands.
+The document lives where `layout.rst` places its family and follows that family's template (`palette-init/templates/`) in the RST house style; subsections under the template's sections carry the specifics. A maintained document states only what the source implements. Content the source does not implement yet is written as the changeset of the record that decides it (`palette-record`), with no marker that calls it unimplemented, and the staging copy shows it until the implementation lands.
 
 ## Boundaries
 

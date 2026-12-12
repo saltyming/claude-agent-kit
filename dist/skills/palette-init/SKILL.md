@@ -32,7 +32,7 @@ Say that internal documents are git-ignored and never committed, and that docume
 
 ## Create
 
-With the palette server: `palette_init` with the chosen placements, then one `palette_backlog_add` per item. Without it: write `_palette/.gitignore` (`*`), `_palette/layout.rst`, `_palette/backlog.rst` and `_palette/state.rst` from the templates, and create the project folders the layout names.
+With the palette server: `palette_init` with the chosen placements, then one `palette_backlog_add` per item; when a family is placed at a project path, `palette_init` also writes the checks document (`docs/checks.rst` unless placed elsewhere) whose `Families` section lists those placements, which a checkout without `_palette/` reads, and which is committed with the project. Without the server: write `_palette/.gitignore` (`*`), `_palette/layout.rst`, `_palette/backlog.rst` and `_palette/state.rst` from the templates, the checks document from its template with the families placed at a project path, and create the project folders the layout names.
 
 Seed the backlog from the intake: each discussed feature, requirement or constraint becomes one `proposed` item. Durable product principles, three to seven at most and never invented to fill space, go into the principles document.
 

@@ -2,7 +2,7 @@
 
 An operating manual and rule set for Claude Code (`CLAUDE.md` plus rule files), the palette document system with its skills, and two shared MCP servers: `dispatch` (asynchronous execution by a coding agent, and second opinions from another model family) and `palette` (reads, checks and writes palette documents). One installer, `slate-setup`, installs all of it, writes your preferences and sets Claude Code's subagent default model.
 
-This is claude-agent-kit 26.10.2 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.10.2 provides the binaries. The four kits and the slate release share one version, `YY.MM.N`; the contract number alone says whether an installed kit stays compatible.
+This is claude-agent-kit 26.12.0 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.0 provides the binaries. The four kits and the slate release share one version, `YY.MM.N`; the contract number alone says whether an installed kit stays compatible.
 
 ## What's Inside
 
@@ -111,11 +111,11 @@ Hands a self-contained, write-capable execution step to a coding agent (codex, o
 
 Reads, checks and writes the palette documents of one project, so structure and cross-file consistency are kept by code. It embeds the document templates and derives its checks from them.
 
-- **Read tools** (read-only annotation): `palette_status`, `palette_lint`, `palette_layout`, `palette_template`. The installer adds them to `permissions.allow` in `settings.json` as `mcp__palette__<tool>`.
-- **Write tools**: `palette_init`, `palette_layout_set`, `palette_backlog_add`, `palette_backlog_update`, `palette_phase_open`, `palette_deliverable_create`, `palette_deliverable_update`, `palette_phase_close`, `palette_state_record`, `palette_state_resolve`, `palette_record_create`, `palette_record_update`, `palette_changeset_edit`, `palette_changeset_promote`. Each takes an optional `dry_run` and returns the diff. Each changes every affected file or none: it writes temporary files and renames them into place, regenerates the indexes and staging it affects, lints what it touched, and refuses a result that would contain an error. It changes only the lines its operation concerns; a file it cannot parse is reported and never rewritten. Write tools stay under Claude Code's approval.
-- **Lint** (`P001` to `P017`) checks the RST subset, structure, identity, links, relations, changesets, generated files, status placement, development-stage wording, size budgets, layout, backlog consistency, the fields only the server writes, stray files, acceptance times and the structure of the `list-table` and `code-block` directives that records and maintained documents may use.
+- **Read tools** (read-only annotation): `palette_status`, `palette_lint`, `palette_layout`, `palette_template`, and `palette_search`, `palette_related` and `palette_read`, which find and read what bears on a question across records, changesets, staging and the maintained documents. The installer adds them to `permissions.allow` in `settings.json` as `mcp__palette__<tool>`.
+- **Write tools**: `palette_init`, `palette_layout_set`, `palette_backlog_add`, `palette_backlog_update`, `palette_phase_open`, `palette_deliverable_create`, `palette_deliverable_update`, `palette_phase_close`, `palette_state_record`, `palette_state_resolve`, `palette_record_create`, `palette_record_update`, `palette_changeset_edit`, `palette_changeset_promote`, `palette_record_refresh`, `palette_generate`, `palette_summarize` (the agent's summary of a document or section, reported once its text changes) and `palette_spdx` (license headers). Each takes an optional `dry_run` and returns the diff. Each changes every affected file or none: it writes temporary files and renames them into place, regenerates the indexes and staging it affects, lints what it touched, and refuses a result that would contain an error. It changes only the lines its operation concerns; a file it cannot parse is reported and never rewritten. Write tools stay under Claude Code's approval.
+- **Lint** (`P001` to `P027`) checks the RST subset, structure, identity, links, relations, changesets, generated files, status placement, development-stage wording, size budgets, layout, backlog consistency, the fields only the server writes, stray files, acceptance times and the structure of the `list-table` and `code-block` directives that records and maintained documents may use; what leaves staging short of the contract (unimplemented markers, records without a changeset, changesets that never apply, edits that no longer fit their target); stale summaries; license headers; and a project's own rules, declared in its committed checks document: declarative rules, executable modules that run only after you allow them with `palette allow`, and the families it commits, which a checkout without `_palette/` reads instead of walking the tree.
 - **Project scope.** Every tool takes the project's absolute path, accepted only inside the server's project root or a root you gave with `--roots`.
-- **Command line**: `palette check <project>` prints the findings and exits 1 on an error, for CI.
+- **Command line**: `palette check <project>` prints the findings and exits 1 on an error, for CI (`--run-modules` runs the project's modules there); `palette search`, `palette related` and `palette read` query the documents; `palette allow` and `palette revoke` grant and withdraw your consent to run a project's module; `palette spdx` lists, or with `--fix` adds, license headers.
 
 Without the server, the agent edits by hand from the templates, and the next resume's lint reports what drifted.
 
@@ -157,7 +157,7 @@ irm https://raw.githubusercontent.com/saltyming/claude-agent-kit/main/install.ps
 
 The PowerShell script also accepts the earlier installers' switches: `-Uninstall`, `-SkipMcp` and `-DispatchRoots <paths>`.
 
-The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.10.2, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
+The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.0, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
 
 | Command | Does |
 |---|---|
@@ -167,7 +167,7 @@ The entry point downloads the prebuilt `slate-setup` for your platform from slat
 
 | Option | Meaning |
 |---|---|
-| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.10.2 does not exist it uses the latest and says so). `build` runs `cargo build --release` in `--slate-dir` and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
+| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.0 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
 | `--slate-dir <dir>` | The slate checkout to build from. |
 | `--roots <paths>` | Workspace roots dispatch and palette may work in, as an OS path list. When it is not given, the `DISPATCH_ROOTS` environment variable is used. |
 | `--set <key>=<value>` | Pre-answers a prefs question; repeatable. Keys are `<file>.<key>`, for example `consult.level=auto` or `git.signing=no-gpg-sign`. |
