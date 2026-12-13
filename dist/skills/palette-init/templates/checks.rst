@@ -44,9 +44,10 @@ Rules
 :Message: <what is wrong and how to fix it>
 
 <One subsection per declarative rule; its id does not begin with P. A rule
-has Forbid, a pattern no prose line of a document of those families may
-match, or Require, a header field every such document carries, with Values
-optionally limiting its value; never both. With no rule, state None.>
+has Forbid, a pattern no block of prose of a document of those families may
+match, read with its lines joined by single spaces, or Require, a header
+field every such document carries, with Values optionally limiting its
+value; never both. With no rule, state None.>
 
 Modules
 -------
