@@ -2,34 +2,33 @@
 
 An operating manual and rule set for Claude Code (`CLAUDE.md` plus rule files), the palette document system with its skills, and two shared MCP servers: `dispatch` (asynchronous execution by a coding agent, and second opinions from another model family) and `palette` (reads, checks and writes palette documents). One installer, `slate-setup`, installs all of it, writes your preferences and sets Claude Code's subagent default model.
 
-This is claude-agent-kit 26.12.3 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.3 provides the binaries. The four kits and the slate release share one version, `YY.MM.N`; the contract number alone says whether an installed kit stays compatible.
+This is claude-agent-kit 26.12.4 (contract 1). Its rules, skills, templates and prefs templates are rendered from [`slate-agent-kit`](https://github.com/saltyming/slate-agent-kit), which also builds the servers and the installer; its release v26.12.4 provides the binaries. The four kits and the slate release share one version, `YY.MM.N`; the contract number alone says whether an installed kit stays compatible.
 
 ## What's Inside
 
 ### Manual and rules
 
-`CLAUDE.md` is a set of numbered articles in six parts: each states one norm and the test that shows it was broken, is defined once and is cited by number (`§ 6`). The rule files hold only what the articles do not imply.
+`CLAUDE.md` contains five articles. The eight rule files explain how the agent applies them.
 
-| Part | Articles | What it says |
-|---|---|---|
-| **I Direction** | § 1–6 | You set scope, priority, trade-offs and what counts as done; the agent neither expands nor shrinks the scope nor swaps in an approach it prefers. You decide whether a turn is discussion or execution; a next step written in a document is a proposal. The whole approved scope is delivered, and a completion criterion only you can authorize (a push, a merge) is raised before work begins. Documents advise; your approval authorizes. Deferred scope and any deviation from an approved plan come back to you first. |
-| **II Autonomy** | § 7–9 | Under your direction the agent picks method, order and tools and judges whether consulting, dispatching or delegating is worth its cost; no article makes any of them mandatory on a condition. Consultation, dispatch and subagents each have a level. Changes hold for every platform and caller the code claims and fix the cause. |
-| **III State** | § 10–13 | No rollback on the agent's own initiative; "undo" reverses this session's edits with file edits, not git; your uncommitted changes are left alone; destructive git runs only when you name the command and see everything it affects. |
-| **IV Delegation** | § 14–15 | One writer per file; delegates are bound by every article and report instead of deviating. |
-| **V Verification and reporting** | § 16–17 | Verify before claiming completion; report failures as failures; a completion report opens with what remains. |
-| **VI Conduct** | § 18–21 | Formal register; plain wording without stock metaphors, fillers, flattery or self-praise; context usage is not a reason to stop; native memory holds only what has no other home (see `memory-triage` below). |
+| Article | What it covers |
+|---|---|
+| § 1 Authority | You set the outcome and boundaries. The agent chooses how to work within them. |
+| § 2 Authorization | Only your explicit direction or approval authorizes the work it covers. |
+| § 3 Fidelity | The agent delivers the whole approved scope and asks before departing from it. |
+| § 4 Preservation | The agent preserves your work and decisions. |
+| § 5 Accountability | The agent verifies the result, reports limitations and traces each claimed approval to your words. |
 
 The rule files, in `~/.claude/rules/`:
 
 - `claude-agent-kit--claude-surface.md`: how the rules load, and the harness defaults your preferences settle (memory, minimalism, output styles, subagents).
-- `claude-agent-kit--task-execution.md`: the execution loop, undo and memory.
+- `claude-agent-kit--task-execution.md`: the execution loop, reporting, writing and memory.
 - `claude-agent-kit--delegation.md`: subagents and the other ways work leaves the session, with the Claude Code delegation surfaces.
 - `claude-agent-kit--models.md`: which model and effort a delegate, a dispatch step or a consultation runs on, with the Claude Code models.
 - `claude-agent-kit--palette.md`: the palette document system.
 - `claude-agent-kit--consult.md` and `claude-agent-kit--dispatch.md`: when consultation and dispatch are worth using, and how a run is waited on.
-- `claude-agent-kit--git-workflow.md`: how your git preferences are read, asked for and recorded, and destructive git.
+- `claude-agent-kit--git-workflow.md`: Git preferences, preservation, undo and destructive operations.
 
-`CLAUDE.md` opens with a preamble stating the intent the articles derive from; it guides interpretation where the rules leave a choice and overrides no article. It is your standing instruction: where Claude Code's defaults leave a choice to you (memory, how much to add unasked, output styles, when to delegate), the surface rule records the choice; it changes nothing the harness reserves to itself. `CLAUDE.md`, the rule files and the prefs files load every session and come to about 35 KB; skills load only when used.
+Claude Code loads the manual, rules and preferences each session. The manual and eight rules total 10,666 bytes before preferences and custom rules. Skills load on demand.
 
 ### Action levels
 
@@ -62,7 +61,7 @@ palette is a project's document system. It is on only in a project that contains
 - **No development-stage records.** No document keeps progress narrative (what ran when, which model, which batch) or instructions to a later session; version control and session transcripts hold that history. An earlier session's view is a dated `Proposal`.
 - **State is updated in place**, when a decision is made or a fact is verified, so a session that ends at any point leaves the documents true.
 - **Resume.** A new session reads state within a budget, reports the lint result, where things stand, the open questions and a proposal, then waits for your direction.
-- **Closing a phase** marks each item `done` with an outcome pointer or `dropped`, adds new problems as proposed items with your consent, and deletes the phase's files.
+- **Closing a phase** marks each item `done` with an outcome pointer or `dropped`, adds new problems as proposed items with your consent, and keeps the phase's files.
 - Documents are reStructuredText in a small house-style subset. The templates ship with the kit (`~/.claude/skills/palette-init/templates/`) and through the palette server.
 
 | Skill | Use |
@@ -77,7 +76,7 @@ The backlog, phase and deliverable cadence is inspired by [mano](https://github.
 
 ### memory-triage and the memory invariant
 
-§ 21 puts native memory last: a fact goes to the code, a maintained document, a rule file or palette first. A correction that only concerns the current task is applied and not stored; a correction that is a rule is proposed to you as text for the project's instruction file or for this kit. Claude Code's own memory instructions invite saving corrections, and the article narrows them.
+The execution rule reserves memory for lasting facts with no other home. Corrections apply to the current work. The agent proposes durable rules for the project or kit and saves corrections to memory only on request.
 
 The `memory-triage` skill reviews `~/.claude/projects/<project>/memory/` and proposes, memory by memory, whether to keep, promote, revise, merge or delete it (or that it is already covered by a rule), each with a reason. It changes nothing until you choose.
 
@@ -157,7 +156,7 @@ irm https://raw.githubusercontent.com/saltyming/claude-agent-kit/main/install.ps
 
 The PowerShell script also accepts the earlier installers' switches: `-Uninstall`, `-SkipMcp` and `-DispatchRoots <paths>`.
 
-The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.3, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
+The entry point downloads the prebuilt `slate-setup` for your platform from slate release v26.12.4, verifies its checksum, and runs it on the kit's payload. `slate-setup` performs every step, with the same code on Linux, macOS and Windows.
 
 | Command | Does |
 |---|---|
@@ -167,7 +166,7 @@ The entry point downloads the prebuilt `slate-setup` for your platform from slat
 
 | Option | Meaning |
 |---|---|
-| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.3 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
+| `--binaries prebuilt\|build\|skip` | `prebuilt` (default) downloads `dispatch` and `palette`, and on Linux and macOS `agent-guard`, from the slate release, checked against `checksums.txt` (if release v26.12.4 does not exist it uses the latest and says so). `build` builds them in `--slate-dir` with cargo, palette through the checkout's `shared/palette` submodule (`git submodule update --init` first), and needs Rust. `skip` installs no binaries and registers no servers. `--skip-mcp` still works. |
 | `--slate-dir <dir>` | The slate checkout to build from. |
 | `--roots <paths>` | Workspace roots dispatch and palette may work in, as an OS path list. When it is not given, the `DISPATCH_ROOTS` environment variable is used. |
 | `--set <key>=<value>` | Pre-answers a prefs question; repeatable. Keys are `<file>.<key>`, for example `consult.level=auto` or `git.signing=no-gpg-sign`. |
